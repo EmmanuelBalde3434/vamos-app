@@ -1,0 +1,148 @@
+.account-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #faf9f9;
+}
+.account-screen > header { background: white; border-bottom: 1px solid var(--line); }
+.account-head { display: flex; align-items: center; min-height: 68px; justify-content: space-between; gap: 12px; }
+.account-main { flex: 1; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); padding: 32px 22px; }
+.account-panel {
+  width: min(100%, 820px);
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: clamp(24px, 3vw, 40px);
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 22px #53282106;
+}
+.account-panel h1 { font-size: clamp(1.9rem, 3vw, 2.35rem); text-wrap: balance; }
+.account-panel h1:focus { outline: none; }
+.account-small { max-width: 472px; padding: 24px 32px 28px; }
+.account-small h1 { font-size: clamp(1.85rem, 3vw, 2.1rem); }
+.account-small > .account-symbol { margin: 8px 0 18px; }
+.account-symbol { color: var(--action); }
+.account-lead, .account-stack > p { color: var(--muted); }
+.account-lead { margin: 10px 0 18px; }
+.account-back { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; font-size: .92rem; font-weight: 700; margin-bottom: 8px; }
+.account-back:hover { color: var(--action); }
+.account-form, .account-stack, .privacy-options, .plan-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.account-small > .account-stack { margin: 14px 0; }
+.account-form fieldset { min-width: 0; }
+.account-form legend, .account-field { font-size: .94rem; font-weight: 750; }
+.account-form legend { margin-bottom: 9px; }
+.account-field { display: grid; gap: 5px; min-width: 0; }
+.account-field :is(textarea,input,select) { font-size: 1rem; font-weight: 500; min-height: 46px; padding-inline: 13px; min-width: 0; }
+.account-field :is(textarea,input,select):focus-visible { border-color: var(--action); outline-width: 2px; }
+.account-panel .error { background: var(--warm); padding: 10px 14px; border-radius: 8px; }
+.account-panel .text-button { color: var(--action); font-size: .9rem; justify-self: start; }
+.account-small .line-link { margin-top: 8px; }
+.account-small > .button { width: 100%; }
+.demo-password { position: relative; }
+.demo-password input { padding-right: 52px; }
+.demo-password button { position: absolute; right: 3px; top: 1px; color: var(--muted); border: none; }
+.account-switch, .account-inline, .account-note { font-size: .89rem; }
+.account-inline, .account-switch a, .account-note a { color: var(--action); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.account-inline { justify-self: end; margin-block: -6px; padding-block: 5px; }
+.account-switch { text-align: center; margin-top: 21px; }
+.account-switch a { display: inline-block; padding: 5px 1px; }
+.example-accounts, .account-pair, .journey-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.example-accounts { margin: 0 0 18px; }
+.example-accounts .button { color: var(--action); padding-inline: 6px; background: var(--warm); border-color: transparent; }
+.example-accounts .button:hover { border-color: var(--action); }
+.future-provider { margin-top: 16px; display: flex; gap: 10px; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); padding-block: 8px 17px; font-size: .9rem; color: var(--muted); }
+.future-provider span { font-size: .8rem; font-weight: 750; background: var(--neutral); border-radius: 6px; padding: 3px 8px; }
+.account-note { color: var(--ink); padding: 13px 16px; border-radius: 10px; background: var(--warm); }
+.choose-role { padding-top: 21px; }
+.journey-options { margin-top: 25px; gap: 18px; }
+.journey-options button, .choice {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #d8d4d5;
+  border-radius: 12px;
+  padding: 12px 15px;
+  transition: background-color .15s, border-color .15s;
+}
+.journey-options button { flex-direction: column; align-items: flex-start; padding: 23px; }
+.journey-options button:hover, .choice:hover, .choice[aria-pressed=true], .choice:has(:checked) { border-color: var(--action); background: var(--warm); }
+.journey-options button > svg { width: 32px; height: 32px; color: var(--action); margin-bottom: 12px; }
+.journey-options strong { font: 730 1.45rem/1.17 var(--brand-font); letter-spacing: -.03em; }
+.journey-options span { color: var(--muted); }
+.journey-options b { display: flex; align-items: center; gap: 9px; padding-top: 8px; margin-top: auto; font-size: .94rem; color: var(--action); }
+.wizard { display: grid; grid-template-columns: 232px minmax(0, 1fr); width: min(100%, 858px); padding: 0; }
+.journey-progress { padding: 34px 26px; background: var(--warm); border-radius: 20px 0 0 20px; }
+.journey-progress strong { display: block; font: 740 1.36rem/1.3 var(--brand-font); letter-spacing: -.025em; }
+.journey-progress > span { color: var(--muted); font-size: .9rem; }
+.journey-progress progress { accent-color: var(--action); width: 100%; height: 6px; display: block; margin-top: 12px; border: none; }
+.journey-progress progress::-webkit-progress-bar { background: #eddfdc; border-radius: 6px; }
+.journey-progress progress::-webkit-progress-value { background: var(--action); border-radius: 6px; }
+.journey-progress ol { margin-top: 24px; display: grid; gap: 19px; }
+.journey-progress li { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: .9rem; font-weight: 650; }
+.journey-progress li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; background: white; border: 1px solid var(--line); }
+.journey-progress [aria-current] { font-weight: 800; color: var(--action); }
+.journey-progress [aria-current] span { color: white; background: var(--action); border-color: var(--action); }
+.journey-progress li svg { color: var(--action); }
+.journey-body { padding: clamp(23px, 3.2vw, 42px); align-self: center; }
+.journey-body h1 { margin-bottom: 18px; font-size: clamp(1.85rem, 3vw, 2.2rem); }
+.journey-body .account-switch { margin-top: 9px; }
+.account-stack > small, .choice small { color: var(--muted); font-size: .86rem; font-weight: 500; }
+.account-stack > small { margin-top: -9px; }
+.account-stack .fill-demo { margin-block: -13px; }
+.journey-actions { display: flex; gap: 10px 15px; justify-content: space-between; align-items: center; padding-top: 8px; flex-wrap: wrap; }
+.journey-actions .text-button:first-child { color: var(--ink); }
+.choice { cursor: pointer; font-weight: 750; min-height: 48px; }
+.choice small { display: block; margin-top: 2px; }
+.choice svg { flex: none; color: var(--action); }
+.choice svg:last-child { margin-left: auto; }
+.privacy-options, .plan-options { gap: 9px; }
+.account-preview { position: relative; width: min(100%, 260px); height: 154px; justify-self: center; overflow: hidden; border-radius: var(--radius); }
+.account-preview img { object-fit: cover; object-position: 50% 30%; }
+.choice input, .weekly-row input[type=checkbox] { flex: none; width: 19px; height: 19px; min-height: 19px; padding: 0; accent-color: var(--action); }
+.weekly-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 57px; border-top: 1px solid var(--line); padding-block: 6px; }
+.weekly-row > span { color: var(--muted); font-size: .88rem; }
+.weekly-row > div, .weekly-row label { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.weekly-row label { flex: 1; font-weight: 700; cursor: pointer; min-height: 44px; }
+.weekly-row input[type=time] { min-width: 0; padding: 4px 7px; }
+.rate-fields + .rate-fields { margin-top: 10px; }
+.rate-fields legend { font: 720 1.22rem var(--brand-font); }
+.account-estimate { margin-top: 12px; font-size: .92rem; background: var(--neutral); padding: 14px; border-radius: 10px; }
+.account-estimate div, .account-review section > div { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.account-estimate div + div { font-weight: 800; margin-top: 6px; }
+.account-review section { padding: 5px 0 14px; border-bottom: 1px solid var(--line); }
+.account-review section h2 { font-size: 1.2rem; }
+.account-review p { color: var(--muted); margin-top: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-loader { animation: demo-spin .85s linear infinite; }
+  @keyframes demo-spin { to { transform: rotate(360deg); } }
+}
+@media (max-width: 790px) {
+  .wizard { display: block; max-width: 586px; }
+  .journey-progress { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; padding: 19px 23px; border-radius: 20px 20px 0 0; }
+  .journey-progress strong { font-size: 1.16rem; }
+  .journey-progress ol { display: none; }
+}
+@media (max-width: 620px) {
+  .account-head { min-height: 62px; }
+  .account-head .demo-label { font-size: .75rem; }
+  .account-main { padding: 0; align-items: start; background: white; }
+  .account-panel { padding: 18px 20px 29px; border: 0; box-shadow: none; }
+  .wizard { padding: 0; }
+  .journey-progress { border-radius: 0; padding: 17px 20px; }
+  .journey-body { padding: 23px 20px 32px; }
+  .journey-options { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-top: 17px; }
+  .journey-options button { padding: 17px; gap: 8px; }
+  .journey-options button > svg { margin-bottom: 0; height: 25px; width: 25px; }
+  .journey-options strong { font-size: 1.28rem; }
+  .journey-options b { padding-top: 3px; }
+  .weekly-row { flex-wrap: wrap; }
+  .weekly-row > div { flex: 1 0 100%; margin-bottom: 5px; }
+  .journey-actions .button { flex: 1 0 100%; order: -1; }
+  .journey-actions { gap: 4px; }
+}
+@media (max-width: 450px) {
+  .account-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .example-accounts { gap: 7px; }
+  .future-provider { font-size: .83rem; gap: 5px; }
+}

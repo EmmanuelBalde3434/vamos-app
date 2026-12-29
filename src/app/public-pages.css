@@ -1,0 +1,68 @@
+.public-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.public-header-inner { display: flex; align-items: center; min-height: 69px; }
+.public-footer { padding-block: 17px; border-top: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: .83rem; }
+.public-footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 18px; }
+.public-footer nav { display: flex; flex-wrap: wrap; gap: 2px 15px; }
+.public-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--action); }
+.access-page {
+  min-height: 100dvh;
+  background: var(--warm);
+  display: grid;
+  place-items: center;
+  padding: 18px 14px;
+}
+.access-content {
+  width: min(100%, 466px);
+  min-width: 0;
+  padding: 26px 32px 13px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 7px 20px #53282108;
+}
+.access-brand, .access-foot { display: flex; align-items: center; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
+.access-age { padding: 4px 11px; border-radius: 8px; background: #ffeae5; color: var(--action-hover); font-weight: 800; }
+.access-content h1 { margin: 19px 0 9px; font-size: clamp(1.8rem, 4vw, 2rem); }
+.access-content > p { color: var(--muted); margin-bottom: 16px; }
+.access-form { display: grid; }
+.access-choices { display: grid; gap: 4px; padding-block: 8px; border-top: 1px solid var(--line); }
+.access-choices label { display: flex; align-items: start; gap: 11px; min-height: 44px; padding-block: 10px; font-weight: 650; line-height: 1.46; cursor: pointer; }
+.access-choices input { appearance: auto; accent-color: var(--action); width: 20px; height: 20px; min-height: 20px; flex: none; padding: 0; margin-top: 2px; cursor: pointer; }
+.access-docs { display: flex; gap: 3px 17px; flex-wrap: wrap; margin-bottom: 12px; }
+.access-docs a, .access-exit, .access-foot a { display: inline-flex; min-height: 40px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.access-docs a { font-size: .91rem; color: var(--action); font-weight: 650; }
+.access-exit { justify-self: center; margin: 5px 0 9px; font-size: .92rem; }
+.access-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .81rem; padding-top: 6px; }
+.access-error { padding: 8px; background: var(--warm); }
+.legal-page { max-width: 980px; padding-block: 35px 71px; }
+.legal-back { margin-bottom: 13px; }
+.legal-intro { border-bottom: 1px solid var(--line); padding-block: 4px 22px; }
+.legal-intro h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+.legal-intro > p { margin-top: 10px; color: var(--muted); max-width: 66ch; }
+.legal-intro .legal-status { color: var(--action-hover); font-size: .85rem; font-weight: 800; }
+.legal-layout { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.6fr); gap: clamp(22px, 6vw, 75px); margin-top: 23px; }
+.legal-index { align-self: start; }
+.legal-index p { font-weight: 800; }
+.legal-index ul { list-style: none; padding: 0; }
+.legal-index a { color: var(--action); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; }
+.legal-layout article { max-width: 69ch; }
+.legal-layout article section + section { margin-top: 24px; padding-top: 19px; border-top: 1px solid var(--line); }
+.legal-layout article h2 { font-size: clamp(1.44rem, 3vw, 2.05rem); margin-bottom: 10px; }
+.legal-layout article p + p { margin-top: 10px; }
+@media (max-width: 760px) {
+  .public-header-inner { min-height: 59px; }
+  .access-content { padding: 20px 21px 12px; }
+  .legal-layout { grid-template-columns: minmax(0, 1fr); }
+  .legal-index { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .legal-page { padding-block: 20px 48px; }
+}
+@media (max-width: 430px) {
+  .access-docs { gap: 0 10px; }
+  .access-docs a { font-size: .85rem; }
+  .access-foot { font-size: .78rem; }
+}
+@media (max-height: 680px) {
+  .access-content { padding-top: 14px; }
+  .access-content h1 { margin-top: 8px; }
+  .access-content > p, .access-docs { margin-bottom: 6px; }
+}
