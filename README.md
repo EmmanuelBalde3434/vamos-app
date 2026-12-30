@@ -1,4 +1,4 @@
-# ¿Vamos? · Versión 1.3
+# ¿Vamos? · Versión 1.4.1
 
 Tú eliges el plan, nosotros conectamos.
 
@@ -10,7 +10,7 @@ Requiere Node.js 22.14 o posterior. Instala con el lockfile de pnpm y arranca el
 
 ```bash
 pnpm install --frozen-lockfile
-npm run dev
+pnpm dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000). Si tu servidor de este proyecto ya está abierto, recarga esa pestaña.
@@ -23,6 +23,10 @@ Abre [http://localhost:3000](http://localhost:3000). Si tu servidor de este proy
 | `/registro` | Registro para encontrar u ofrecer compañía |
 | `/recuperar-contrasena` | Recuperación de prueba, enlace expirado y restablecimiento |
 | `/explorar` | Búsqueda, filtros compartibles, ordenamiento y favoritos |
+| `/explorar?favoritos=1` | Perfiles guardados y filtros |
+| `/mensajes` | Directorio, búsqueda por nombre o texto y conversación |
+| `/reservaciones` | Solicitudes locales guardadas y canceladas |
+| `/mi-cuenta` | Perfil, configuración, privacidad, seguridad y actividad |
 | `/perfil/valeria` | Perfil, conversación y reservación local |
 | `/perfil/mariana` | Fotos privadas y solicitud de acceso simulada |
 | `/legal/terminos` | Términos y condiciones de la demostración |
@@ -36,11 +40,11 @@ Favoritos, conversaciones y solicitudes siguen siendo simulaciones que se guarda
 
 ## Probar las cuentas de demostración
 
-- En [Iniciar sesión](http://localhost:3000/iniciar-sesion), elige «Cliente demo» o «Acompañante demo» para rellenar el formulario. Pulsa «Iniciar sesión». El menú de la cuenta permite cerrar sesión o reiniciar el recorrido y cambiar de modalidad.
-- En [Registro](http://localhost:3000/registro), elige una modalidad y pulsa «Usar datos de ejemplo». El recorrido de cliente tiene seis pasos. El de acompañante tiene ocho y termina con una revisión editable.
+- En [Iniciar sesión](http://localhost:3000/iniciar-sesion), abre «Usar cuenta de prueba» y elige «Dani · Cliente» o «Sol · Acompañante» para rellenar el formulario. Pulsa «Iniciar sesión». En Mi cuenta puedes cerrar sesión o reiniciar el recorrido. Para cambiar de modalidad, entra en Configuración.
+- En [Registro](http://localhost:3000/registro), elige una modalidad. Los campos ya incluyen credenciales ficticias. El recorrido de cliente va de la creación de cuenta a la bienvenida. El de acompañante tiene cinco pasos y termina con una revisión editable sin publicación. Desde el segundo paso puedes elegir «Guardar y salir» y volver a Registro para retomar o descartar el borrador en este navegador.
 - En [Recuperar contraseña](http://localhost:3000/recuperar-contrasena), prueba con `cliente@vamos.test`. Puedes abrir el enlace de ejemplo o simular su expiración.
 
-La sesión conserva únicamente la modalidad en la pestaña. El borrador de registro se descarta al salir o recargar. La recuperación no modifica las cuentas de ejemplo. Las interacciones del catálogo se comparten en el navegador. No se crean credenciales, no se envían mensajes y no se verifica la identidad. Usa solo datos de prueba.
+La pestaña conserva la modalidad elegida. El perfil de Mi cuenta solo vive en memoria y se descarta al recargar, cambiar de modalidad o cerrar sesión. Las solicitudes recibidas de acompañantes muestran el estado vacío. La recuperación no modifica las cuentas de ejemplo. Las interacciones del catálogo se comparten en el navegador. No se crean credenciales, no se envían mensajes y no se verifica la identidad. Usa solo datos de prueba.
 
 ## Verificar
 
@@ -56,6 +60,7 @@ Por defecto, Playwright inicia un servidor de pruebas en el puerto 3173. Si ya t
 
 ## Documentación
 
+- [Diagnóstico y decisiones de la versión 1.4](docs/VERSION_1_4.md)
 - [Visión de producto](docs/PRODUCT_VISION.md)
 - [Sistema de diseño e inventario fotográfico](docs/DESIGN_SYSTEM.md)
 - [Arquitectura](docs/ARCHITECTURE.md)

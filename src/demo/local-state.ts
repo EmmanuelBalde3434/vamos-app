@@ -3,8 +3,9 @@
 import { useSyncExternalStore } from "react";
 import type { Booking, PhotoStatus } from "@/domain/types";
 
-type Conversation = {
-  messages: { id: string; text: string }[];
+export type Conversation = {
+  updatedAt?: string;
+  messages: { id: string; text: string; sentAt?: string }[];
   photo?: PhotoStatus;
   blocked?: boolean;
   reported?: boolean;
@@ -58,8 +59,13 @@ export function updateDemo(change: (state: DemoState) => DemoState) {
 export function updateConversation(slug: string, change: (conversation: Conversation) => Conversation) {
   updateDemo((state) => ({
     ...state,
-    conversations: { ...state.conversations, [slug]: change(state.conversations[slug] ?? emptyConversation) },
+    conversations: { ...state.conversations, [slug]: { ...change(state.conversations[slug] ?? emptyConversation), updatedAt: new Date().toISOString() } },
   }));
+}
+
+export function cancelBooking(id: string) {
+  updateDemo((state) => ({ ...state, bookings: state.bookings.map((item) =>
+    item.id === id ? { ...item, status: "cancelada" } : item) }));
 }
 
 function subscribe(callback: () => void) {

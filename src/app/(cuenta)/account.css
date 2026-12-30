@@ -1,12 +1,4 @@
-.account-screen {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  background: #faf9f9;
-}
-.account-screen > header { background: white; border-bottom: 1px solid var(--line); }
-.account-head { display: flex; align-items: center; min-height: 68px; justify-content: space-between; gap: 12px; }
-.account-main { flex: 1; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); padding: 32px 22px; }
+/* Campos compartidos por registro y Mi cuenta. */
 .account-panel {
   width: min(100%, 820px);
   background: white;
@@ -16,18 +8,7 @@
   overflow-wrap: anywhere;
   box-shadow: 0 6px 22px #53282106;
 }
-.account-panel h1 { font-size: clamp(1.9rem, 3vw, 2.35rem); text-wrap: balance; }
-.account-panel h1:focus { outline: none; }
-.account-small { max-width: 472px; padding: 24px 32px 28px; }
-.account-small h1 { font-size: clamp(1.85rem, 3vw, 2.1rem); }
-.account-small > .account-symbol { margin: 8px 0 18px; }
-.account-symbol { color: var(--action); }
-.account-lead, .account-stack > p { color: var(--muted); }
-.account-lead { margin: 10px 0 18px; }
-.account-back { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; font-size: .92rem; font-weight: 700; margin-bottom: 8px; }
-.account-back:hover { color: var(--action); }
 .account-form, .account-stack, .privacy-options, .plan-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
-.account-small > .account-stack { margin: 14px 0; }
 .account-form fieldset { min-width: 0; }
 .account-form legend, .account-field { font-size: .94rem; font-weight: 750; }
 .account-form legend { margin-bottom: 9px; }
@@ -36,26 +17,10 @@
 .account-field :is(textarea,input,select):focus-visible { border-color: var(--action); outline-width: 2px; }
 .account-panel .error { background: var(--warm); padding: 10px 14px; border-radius: 8px; }
 .account-panel .text-button { color: var(--action); font-size: .9rem; justify-self: start; }
-.account-small .line-link { margin-top: 8px; }
-.account-small > .button { width: 100%; }
-.demo-password { position: relative; }
-.demo-password input { padding-right: 52px; }
-.demo-password button { position: absolute; right: 3px; top: 1px; color: var(--muted); border: none; }
-.account-switch, .account-inline, .account-note { font-size: .89rem; }
-.account-inline, .account-switch a, .account-note a { color: var(--action); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
-.account-inline { justify-self: end; margin-block: -6px; padding-block: 5px; }
-.account-switch { text-align: center; margin-top: 21px; }
-.account-switch a { display: inline-block; padding: 5px 1px; }
-.example-accounts, .account-pair, .journey-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.example-accounts { margin: 0 0 18px; }
-.example-accounts .button { color: var(--action); padding-inline: 6px; background: var(--warm); border-color: transparent; }
-.example-accounts .button:hover { border-color: var(--action); }
-.future-provider { margin-top: 16px; display: flex; gap: 10px; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); padding-block: 8px 17px; font-size: .9rem; color: var(--muted); }
-.future-provider span { font-size: .8rem; font-weight: 750; background: var(--neutral); border-radius: 6px; padding: 3px 8px; }
-.account-note { color: var(--ink); padding: 13px 16px; border-radius: 10px; background: var(--warm); }
-.choose-role { padding-top: 21px; }
-.journey-options { margin-top: 25px; gap: 18px; }
-.journey-options button, .choice {
+.account-stack > p { color: var(--muted); }
+.account-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.account-note { font-size: .9rem; color: var(--ink); padding: 13px 16px; border-radius: 12px; background: var(--warm); }
+.choice {
   text-align: left;
   display: flex;
   align-items: center;
@@ -65,33 +30,8 @@
   padding: 12px 15px;
   transition: background-color .15s, border-color .15s;
 }
-.journey-options button { flex-direction: column; align-items: flex-start; padding: 23px; }
-.journey-options button:hover, .choice:hover, .choice[aria-pressed=true], .choice:has(:checked) { border-color: var(--action); background: var(--warm); }
-.journey-options button > svg { width: 32px; height: 32px; color: var(--action); margin-bottom: 12px; }
-.journey-options strong { font: 730 1.45rem/1.17 var(--brand-font); letter-spacing: -.03em; }
-.journey-options span { color: var(--muted); }
-.journey-options b { display: flex; align-items: center; gap: 9px; padding-top: 8px; margin-top: auto; font-size: .94rem; color: var(--action); }
-.wizard { display: grid; grid-template-columns: 232px minmax(0, 1fr); width: min(100%, 858px); padding: 0; }
-.journey-progress { padding: 34px 26px; background: var(--warm); border-radius: 20px 0 0 20px; }
-.journey-progress strong { display: block; font: 740 1.36rem/1.3 var(--brand-font); letter-spacing: -.025em; }
-.journey-progress > span { color: var(--muted); font-size: .9rem; }
-.journey-progress progress { accent-color: var(--action); width: 100%; height: 6px; display: block; margin-top: 12px; border: none; }
-.journey-progress progress::-webkit-progress-bar { background: #eddfdc; border-radius: 6px; }
-.journey-progress progress::-webkit-progress-value { background: var(--action); border-radius: 6px; }
-.journey-progress ol { margin-top: 24px; display: grid; gap: 19px; }
-.journey-progress li { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: .9rem; font-weight: 650; }
-.journey-progress li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; background: white; border: 1px solid var(--line); }
-.journey-progress [aria-current] { font-weight: 800; color: var(--action); }
-.journey-progress [aria-current] span { color: white; background: var(--action); border-color: var(--action); }
-.journey-progress li svg { color: var(--action); }
-.journey-body { padding: clamp(23px, 3.2vw, 42px); align-self: center; }
-.journey-body h1 { margin-bottom: 18px; font-size: clamp(1.85rem, 3vw, 2.2rem); }
-.journey-body .account-switch { margin-top: 9px; }
-.account-stack > small, .choice small { color: var(--muted); font-size: .86rem; font-weight: 500; }
-.account-stack > small { margin-top: -9px; }
-.account-stack .fill-demo { margin-block: -13px; }
-.journey-actions { display: flex; gap: 10px 15px; justify-content: space-between; align-items: center; padding-top: 8px; flex-wrap: wrap; }
-.journey-actions .text-button:first-child { color: var(--ink); }
+.choice:hover, .choice[aria-pressed=true], .choice:has(:checked) { border-color: var(--action); background: var(--warm); }
+.choice small { color: var(--muted); font-size: .86rem; font-weight: 500; }
 .choice { cursor: pointer; font-weight: 750; min-height: 48px; }
 .choice small { display: block; margin-top: 2px; }
 .choice svg { flex: none; color: var(--action); }
@@ -117,32 +57,224 @@
   .demo-loader { animation: demo-spin .85s linear infinite; }
   @keyframes demo-spin { to { transform: rotate(360deg); } }
 }
-@media (max-width: 790px) {
-  .wizard { display: block; max-width: 586px; }
-  .journey-progress { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; padding: 19px 23px; border-radius: 20px 20px 0 0; }
-  .journey-progress strong { font-size: 1.16rem; }
-  .journey-progress ol { display: none; }
+
+/* Acceso anticipado */
+.account-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
 }
-@media (max-width: 620px) {
-  .account-head { min-height: 62px; }
-  .account-head .demo-label { font-size: .75rem; }
-  .account-main { padding: 0; align-items: start; background: white; }
-  .account-panel { padding: 18px 20px 29px; border: 0; box-shadow: none; }
-  .wizard { padding: 0; }
-  .journey-progress { border-radius: 0; padding: 17px 20px; }
-  .journey-body { padding: 23px 20px 32px; }
-  .journey-options { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-top: 17px; }
-  .journey-options button { padding: 17px; gap: 8px; }
-  .journey-options button > svg { margin-bottom: 0; height: 25px; width: 25px; }
-  .journey-options strong { font-size: 1.28rem; }
-  .journey-options b { padding-top: 3px; }
+.account-head {
+  width: min(1136px, 100% - 80px);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.access-notice { display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: .84rem; }
+.access-notice strong { border-radius: 30px; background: var(--warm); color: var(--action-hover); padding: 6px 12px; font-weight: 760; }
+.account-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 12px 40px clamp(36px, 7vh, 90px);
+  overflow-wrap: anywhere;
+}
+.account-main h1 { font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.account-main h1:focus { outline: none; }
+.account-lead { margin: 10px 0 24px; font-size: 1.05rem; color: var(--muted); text-wrap: pretty; }
+.account-back, .account-main .text-button, .account-inline {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: .9rem; font-weight: 740;
+}
+.account-back { color: var(--muted); }
+.account-back:hover { color: var(--ink); }
+.account-main .button { min-height: 50px; border-radius: 30px; padding-inline: 25px; gap: 10px; }
+.account-main .error { color: var(--red); border-left: 3px solid var(--red); padding-left: 12px; }
+.account-main .account-field { gap: 7px; font-size: .9rem; }
+.account-main .account-field :is(input,select,textarea) { border-radius: 12px; border-color: #938d8d; }
+.account-main .account-field :is(input,select,textarea):focus { border-color: var(--action); }
+.account-main .account-field :is(input,select,textarea):focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+.credential { position: relative; display: flex; align-items: center; color: var(--muted); }
+.credential > svg { position: absolute; left: 16px; pointer-events: none; }
+.credential:focus-within > svg { color: var(--action); }
+.account-field .credential input { min-height: 51px; padding-left: 46px; }
+.account-field .demo-password input { padding-right: 50px; }
+.demo-password .icon-button { position: absolute; right: 4px; color: var(--muted); border: 0; background: transparent; }
+.account-inline, .account-switch a, .profile-shortcut, .account-legal a { color: var(--action); font-weight: 770; text-underline-offset: 3px; }
+.account-inline:hover, .account-switch a:hover, .profile-shortcut, .account-legal a { text-decoration: underline; }
+.account-inline { justify-self: end; margin: -12px 0 -6px; }
+.account-switch { font-size: .94rem; margin-top: 14px; text-align: center; }
+.account-switch a { display: inline-block; padding: 8px 2px; }
+.account-main summary { list-style: none; display: flex; align-items: center; gap: 9px; min-height: 46px; font-size: .91rem; font-weight: 710; }
+.account-main summary::-webkit-details-marker { display: none; }
+.account-main summary:hover { color: var(--action); }
+.account-main details[open] summary svg:last-child { transform: rotate(180deg); }
+.account-main summary svg { flex: none; }
+
+/* Inicio de sesión */
+.login-layout {
+  display: grid;
+  width: min(100%, 1032px);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: clamp(48px, 7vw, 108px);
+  align-items: center;
+}
+.login-copy { width: min(100%, 404px); justify-self: center; }
+.login-copy .account-back, .choose-role .account-back { margin-bottom: 12px; }
+.login-copy h1 { font-size: clamp(2.2rem, 3.9vw, 3.15rem); }
+.login-copy .account-lead { font-size: 1.14rem; margin-bottom: 26px; }
+.login-copy .account-stack { gap: 18px; }
+.trial-accounts { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 7px; color: var(--muted); }
+.trial-accounts summary { justify-content: center; }
+.trial-accounts > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.trial-accounts button { display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--warm); color: var(--action-hover); min-height: 44px; padding: 7px; border-radius: 10px; font-size: .85rem; font-weight: 720; }
+.trial-accounts button:hover { text-decoration: underline; }
+.login-story { display: none; }
+@media (min-width: 881px) {
+  .login-story { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(512px, 73dvh, 666px); border-radius: 28px; overflow: hidden; background: var(--warm); }
+  .login-story > div { background: url("/media/bienvenida.webp") center 54% / cover no-repeat; }
+  .login-story figcaption { padding: 22px 16px; text-align: center; font: 730 clamp(1.36rem, 2.02vw, 1.72rem)/1.13 var(--brand-font); letter-spacing: -.04em; text-wrap: balance; }
+  .login-story em { color: var(--action); font-style: normal; }
+}
+
+/* Recuperación */
+.recovery { width: min(100%, 416px); display: grid; grid-template-columns: minmax(0,1fr); text-align: center; }
+.recovery-icon { display: grid; place-items: center; width: 62px; height: 62px; color: var(--action); background: var(--warm); border-radius: 50%; margin: 0 auto 21px; }
+.recovery h1 { font-size: clamp(2rem, 3.1vw, 2.48rem); }
+.recovery .account-lead { text-wrap: balance; font-size: 1rem; }
+.recovery .account-form { text-align: left; gap: 20px; }
+.recovery .account-stack { margin-top: 20px; }
+.recovery .text-button + .text-button { margin-top: -12px; }
+.recovery .account-back { justify-self: center; margin-top: 14px; }
+
+/* Selección de modalidad */
+.choose-role { width: min(100%, 864px); text-align: center; }
+.choose-role .account-back { display: flex; width: fit-content; }
+.journey-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.journey-options button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+  background: var(--warm);
+  border-radius: 22px;
+}
+.journey-options button:nth-child(2) { background: #f4f4ef; }
+.journey-options button:hover { outline: 2px solid var(--action); outline-offset: 2px; }
+.role-photo { position: relative; width: 100%; height: clamp(185px, 28vh, 260px); }
+.role-photo img { object-fit: cover; object-position: 50% 38%; }
+.role-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 21px 24px 23px; gap: 8px; }
+.role-copy strong { font: 740 clamp(1.36rem, 2.3vw, 1.7rem)/1.12 var(--brand-font); letter-spacing: -.035em; }
+.role-copy > span { color: #544e4c; font-size: .95rem; text-wrap: pretty; }
+.role-copy b { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 9px; font-size: .94rem; color: var(--action-hover); }
+
+/* Registro */
+.wizard { width: min(100%, 648px); }
+.wizard[data-stage="Cuenta"], .wizard[data-stage="Bienvenida"] { max-width: 536px; }
+.wizard[data-stage="Disponibilidad"] { width: min(100%, 960px); }
+.wizard[data-stage="Revisión"] { width: min(100%, 780px); }
+.journey-toolbar, .journey-actions, .demo-helper, .resume-draft {
+  display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap;
+}
+.journey-progress { display: grid; grid-template-columns: 1fr auto; gap: 9px; color: var(--muted); font-size: .84rem; font-weight: 690; margin: 9px 0 20px; }
+.journey-progress > span:first-child { color: var(--action-hover); }
+.journey-progress > div { grid-column: 1 / -1; display: flex; gap: 6px; }
+.journey-progress > div span { flex: 1; height: 4px; border-radius: 5px; background: var(--line); }
+.journey-progress [data-active="true"] { background: var(--coral); }
+.journey-body h1 { margin-bottom: 19px; font-size: clamp(1.85rem, 3vw, 2.38rem); }
+.journey-body h1:has(+ .account-lead) { margin-bottom: 0; }
+.journey-body .account-lead { font-size: 1rem; margin-block: 8px 18px; }
+.journey-actions { gap: 10px 24px; margin-top: 4px; }
+.journey-actions .button { flex: 1; }
+.journey-actions small { flex: 2 1 225px; font-size: .82rem; color: var(--muted); }
+.journey-actions small + .button { flex: 0 1 auto; }
+.demo-helper { margin-block: -12px; font-size: .85rem; color: var(--muted); }
+.demo-helper .text-button { font-size: .85rem; }
+.account-stack .account-legal { font-size: .83rem; }
+.resume-draft { background: var(--warm); border-radius: 12px; margin: 0 auto 16px; width: fit-content; padding: 2px 16px; gap: 0 20px; }
+.resume-draft .text-button:last-of-type { color: var(--muted); font-size: .82rem; }
+.identity-note { display: flex; align-items: flex-start; gap: 10px; background: var(--warm); border-radius: 13px; padding: 13px 16px; font-size: .89rem; }
+.identity-note svg { flex: none; color: var(--action); }
+.optional-plans { border-block: 1px solid var(--line); }
+.optional-plans summary { padding-block: 12px; }
+.optional-plans summary svg:first-child { color: var(--action); }
+.optional-plans summary svg:last-child { margin-left: auto; }
+.optional-plans > div { padding: 7px 0 16px; }
+.wizard .choice { font-size: .93rem; }
+.wizard .plan-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.wizard .account-estimate { background: var(--warm); }
+.wizard .rate-fields + .rate-fields { border-top: 1px solid var(--line); padding-top: 10px; }
+.availability { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; }
+.availability .account-stack { align-content: start; gap: 10px; }
+.availability h2 { font-size: 1.35rem; }
+.availability .account-stack > p { font-size: .92rem; }
+.availability .account-preview { width: 100%; height: 139px; }
+.availability .choice { padding: 9px 13px; }
+.account-review { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 26px; font-size: .91rem; }
+.account-review h2 { letter-spacing: -.025em; }
+
+@media (max-height: 780px) and (min-width: 641px) {
+  .account-head { min-height: 66px; }
+  .account-main { padding-block: 0 22px; }
+  .choose-role .account-back, .login-copy .account-back { margin-bottom: 4px; }
+  .account-lead { margin-bottom: 17px; }
+  .journey-progress { margin: 4px 0 15px; }
+  .journey-body h1 { margin-bottom: 14px; }
+}
+@media (max-width: 960px) {
+  .availability { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .wizard[data-stage="Disponibilidad"] { max-width: 648px; }
+}
+@media (max-width: 880px) {
+  .login-layout { grid-template-columns: minmax(0,1fr); }
+  .account-head { width: calc(100% - 48px); }
+  .access-notice { flex-direction: column; align-items: flex-end; gap: 3px; font-size: .82rem; }
+  .access-notice strong { padding: 3px 9px; }
+  .account-main { padding-inline: 24px; }
+  .journey-options { gap: 16px; }
+  .role-copy { padding: 18px; }
+}
+@media (max-width: 640px) {
+  .account-head { display: grid; grid-template-columns: 1fr auto; gap: 4px; width: auto; padding: 10px 20px 12px; border-bottom: 1px solid var(--line); }
+  .access-notice { display: contents; }
+  .access-notice strong { font-size: .77rem; text-align: center; }
+  .access-notice span { grid-column: 1 / -1; font-size: .8rem; text-wrap: pretty; }
+  .account-main { padding: 10px 20px calc(28px + env(safe-area-inset-bottom)); align-items: start; }
+  .account-main .recovery { margin-top: clamp(28px, 7vh, 64px); }
+  .login-copy h1 { font-size: clamp(2.05rem, 9vw, 2.6rem); }
+  .login-copy .account-lead { margin: 8px 0 22px; font-size: 1.02rem; }
+  .choose-role { max-width: 475px; text-align: left; }
+  .choose-role .account-back { margin-bottom: 7px; }
+  .choose-role h1 { font-size: clamp(1.7rem, 6.8vw, 2rem); }
+  .choose-role .account-lead { font-size: .95rem; margin-bottom: 18px; }
+  .journey-options, .account-review { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .journey-options button { display: grid; grid-template-columns: 31% minmax(0,1fr); border-radius: 16px; }
+  .role-photo { height: 100%; }
+  .role-copy { padding: 16px 13px; gap: 6px; }
+  .role-copy strong { font-size: 1.29rem; }
+  .role-copy > span, .role-copy b { font-size: .86rem; line-height: 1.45; }
+  .role-copy b { padding-top: 4px; }
+  .journey-actions { flex-direction: column-reverse; align-items: stretch; }
+  .journey-actions small, .journey-actions .button { flex: auto; }
+  .wizard .plan-options, .wizard[data-stage="Cuenta"] .account-pair { grid-template-columns: minmax(0,1fr); }
   .weekly-row { flex-wrap: wrap; }
   .weekly-row > div { flex: 1 0 100%; margin-bottom: 5px; }
-  .journey-actions .button { flex: 1 0 100%; order: -1; }
-  .journey-actions { gap: 4px; }
+  .demo-helper { margin-block: -4px -12px; }
+  .resume-draft { padding: 7px 12px; }
 }
 @media (max-width: 450px) {
-  .account-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .example-accounts { gap: 7px; }
-  .future-provider { font-size: .83rem; gap: 5px; }
+  .account-pair { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .wizard fieldset .account-pair:has(.choice) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wizard .choice { gap: 8px; padding-inline: 10px; }
+  .account-panel { padding: 18px 20px 29px; border: 0; box-shadow: none; }
+}
+@media (max-width: 365px) {
+  .account-head, .account-main { padding-inline: 14px; }
+  .account-head .wordmark { font-size: 1.75rem; }
+  .access-notice strong { font-size: .7rem; }
+  .trial-accounts > div { grid-template-columns: minmax(0,1fr); }
+  .wizard fieldset .account-pair:has(.choice) { grid-template-columns: minmax(0,1fr); }
 }

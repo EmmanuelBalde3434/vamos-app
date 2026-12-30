@@ -9,4 +9,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/explorar", "/perfil/:slug*", "/sistema", "/iniciar-sesion", "/registro", "/recuperar-contrasena"] };
+export const config = { matcher: ["/", "/explorar", "/perfil/:slug*", "/sistema", "/mi-cuenta", "/mensajes", "/reservaciones", "/iniciar-sesion", "/registro", "/recuperar-contrasena"] };

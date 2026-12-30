@@ -2,7 +2,7 @@ import { timesFor } from "./booking";
 import { categories, cityName } from "./config";
 import type { Profile, Service } from "./types";
 
-export type Rate = Service["options"][number];
+export type Rate = Service["options"][number] & { service: Service };
 
 export function startingRate(options: Rate[]) {
   return options.reduce((lowest, option) => option.price < lowest.price ? option : lowest);
@@ -47,7 +47,7 @@ export function explore(profiles: Profile[], filters: Filters, favorites: string
       return service.options.filter(({ price, minutes }) =>
         (minimum === undefined || price >= minimum) && (maximum === undefined || price <= maximum) &&
         (!filters.fecha || timesFor(person, filters.fecha, minutes, now).length > 0),
-      );
+      ).map((rate) => ({ ...rate, service }));
     });
     return options.length ? [{ person, rate: startingRate(options) }] : [];
   });

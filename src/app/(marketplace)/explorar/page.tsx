@@ -17,7 +17,6 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   }
   return (
     <section className="wrap inner-page explorer">
-      <h1>Explora planes</h1>
       <Explorer people={profiles} interests={interests} referenceTime={new Date().toISOString()} />
     </section>
   );

@@ -18,6 +18,6 @@ La primera visita exige una declaración de mayoría de edad y la aceptación de
 
 La plataforma se plantea para personas de 18 años en adelante y encuentros presenciales consensuados en espacios públicos. Se prohíben los servicios sexuales, la coerción, el acoso, la explotación y la participación de menores. La verificación futura de identidad se prevé para reservar, iniciar conversaciones privadas y ofrecer servicios. Las valoraciones previstas se basan en conducta, comunicación y acuerdos.
 
-La versión 1.3 permite ensayar el registro, la recuperación y la incorporación como cliente o acompañante. Las cuentas son ficticias y los perfiles de prueba no se publican.
+La versión 1.4 reúne el registro, la recuperación y la incorporación como cliente o acompañante. Cada persona puede explorar, consultar su historial local, preparar un perfil, revisar tarifas y gestionar la privacidad de las fotografías de ejemplo. Las cuentas son ficticias y los perfiles de prueba no se publican.
 
 El registro productivo, las políticas de cancelación y reembolso, la moderación real y el cobro se definirán en fases posteriores. No se necesitan datos personales ni servicios con credenciales para recorrer el proyecto.

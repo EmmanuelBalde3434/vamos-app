@@ -36,7 +36,7 @@ export default async function LegalPage({ params, searchParams }: Props) {
         <header className="legal-intro">
           <h1>{doc.title}</h1>
           <p>{doc.summary}</p>
-          <p className="legal-status">Borrador de demostración · Versión {doc.version} · Pendiente de revisión jurídica</p>
+          <p className="legal-status">Versión {doc.version} · Pendiente de revisión jurídica</p>
         </header>
         <div className="legal-layout">
           <nav className="legal-index" aria-label="En este documento">
@@ -55,7 +55,7 @@ export default async function LegalPage({ params, searchParams }: Props) {
       </main>
       <footer className="public-footer">
         <div className="wrap">
-          <p>¿Vamos? · Demostración local</p>
+          <p>¿Vamos? · Acceso anticipado</p>
           <nav aria-label="Otros documentos">
             {legalSlugs.filter((slug) => slug !== documento).map((slug) => <Link key={slug} href={legalHref(slug, destination)}>{legalDocuments[slug].shortTitle}</Link>)}
           </nav>

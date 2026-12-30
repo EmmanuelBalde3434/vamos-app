@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Heart, LayoutGrid, Search, SearchX, SlidersHorizontal } from "lucide-react";
+import { Heart, LayoutGrid, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { AccountLinks } from "@/components/account-links";
 import { Dialog } from "@/components/dialog";
 import { ProfileCard } from "@/components/profile-card";
 import { useDemoState } from "@/demo/local-state";
 import { addDays, today } from "@/domain/booking";
-import { business, categories, cities } from "@/domain/config";
+import { business, categories, cities, cityName } from "@/domain/config";
 import { explore, exploreHref, type Filters, type FilterKey, readFilters } from "@/domain/explore";
 import type { Profile } from "@/domain/types";
 
@@ -19,9 +19,17 @@ function FilterFields({ filters, interests, onApply }: {
   filters: Filters; interests: string[]; onApply: (next: Filters) => void;
 }) {
   const start = today();
+  const [error, setError] = useState("");
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const min = data.get("min");
+    const max = data.get("max");
+    if (min && max && Number(min) > Number(max)) {
+      setError("El precio máximo debe ser igual o mayor que el mínimo.");
+      return;
+    }
+    setError("");
     onApply(Object.fromEntries(facets.map((key) => [key, String(data.get(key) ?? "")])));
   }
 
@@ -46,7 +54,7 @@ function FilterFields({ filters, interests, onApply }: {
           <label>Máximo<input name="max" type="number" inputMode="numeric" min="0" max="9999999" defaultValue={filters.max ?? ""} placeholder="MXN" /></label>
         </div>
       </fieldset>
-      {filters.min && filters.max && Number(filters.min) > Number(filters.max) ? <p className="error">El precio máximo debe ser igual o mayor que el mínimo.</p> : null}
+      {error && <p role="alert" className="error">{error}</p>}
       <button className="button" type="submit">Aplicar filtros</button>
     </form>
   );
@@ -79,6 +87,11 @@ export function Explorer({ people, interests, referenceTime }: { people: Profile
     };
   }
 
+  const activeLabels: Partial<Record<FilterKey, string>> = {
+    ciudad: filters.ciudad && cityName(filters.ciudad),
+    modalidad: filters.modalidad === "virtual" ? "En línea" : "Presencial",
+    fecha: filters.fecha, interes: filters.interes, min: "Desde $" + filters.min, max: "Hasta $" + filters.max,
+  };
   const resetLink = {
     href: "/explorar",
     onNavigate: (event: { preventDefault: () => void }) => { event.preventDefault(); apply({}, true); },
@@ -86,6 +99,7 @@ export function Explorer({ people, interests, referenceTime }: { people: Profile
 
   return (
     <>
+      <h1>{filters.favoritos === "1" ? "Favoritos" : "Explora planes"}</h1>
       <div className="explorer-tools">
         <form className="catalog-search" key={filters.q ?? ""} onSubmit={(event) => {
           event.preventDefault();
@@ -97,7 +111,7 @@ export function Explorer({ people, interests, referenceTime }: { people: Profile
         </form>
         <Link {...filterLink("favoritos", filters.favoritos === "1" ? "" : "1")}
           className={filters.favoritos === "1" ? "button outline selected" : "button outline"} aria-current={filters.favoritos === "1" ? "true" : undefined}>
-          <Heart size={17} aria-hidden="true" /> Favoritos{favorites.length > 0 ? " (" + favorites.length + ")" : ""}
+          <Heart size={17} aria-hidden="true" /> Solo favoritos{favorites.length > 0 ? " (" + favorites.length + ")" : ""}
         </Link>
         <button type="button" className="button outline mobile-filters" onClick={() => setOpen(true)}><SlidersHorizontal size={17} /> Filtros{activeFacets > 0 ? " (" + activeFacets + ")" : ""}</button>
       </div>
@@ -112,8 +126,13 @@ export function Explorer({ people, interests, referenceTime }: { people: Profile
           <FilterFields key={fieldsKey} filters={filters} interests={interests} onApply={apply} />
         </aside>
         <div>
+          {activeFacets > 0 && <div className="active-filters" role="group" aria-label="Filtros activos">
+            {facets.filter((key) => filters[key]).map((key) => <button key={key} type="button"
+              onClick={() => apply({ [key]: "" })} aria-label={"Quitar filtro " + activeLabels[key]}>
+              {activeLabels[key]} <X size={15} aria-hidden="true" /></button>)}
+          </div>}
           <div className="result-bar">
-            <p aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? "perfil" : "perfiles"}</p>
+            <p aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? "perfil" : "perfiles"}<span className="result-note"> Valoraciones ilustrativas</span></p>
             <label>Ordenar por <select aria-label="Ordenar por" value={filters.orden ?? ""} onChange={(event) => apply({ orden: event.target.value })}>
               <option value="">Destacados</option><option value="precio-asc">Precio más bajo</option><option value="precio-desc">Precio más alto</option><option value="valoracion">Mejor valoración</option>
             </select></label>
@@ -123,9 +142,9 @@ export function Explorer({ people, interests, referenceTime }: { people: Profile
             <SearchX size={32} aria-hidden="true" />
             <h2>{filters.favoritos === "1" && favorites.length === 0 ? "Aún no tienes favoritos" : "No encontramos perfiles"}</h2>
             <p>{filters.favoritos === "1" && favorites.length === 0 ? "Guarda con el corazón los perfiles que quieras volver a consultar." : "Quita algún filtro o prueba con otra búsqueda."}</p>
-            <Link {...resetLink} className="button outline">Restablecer filtros</Link>
+            <Link {...resetLink} className="button outline">{filters.favoritos === "1" && favorites.length === 0 ? "Explorar perfiles" : "Restablecer filtros"}</Link>
           </section> : <div className="cards-grid results-grid">
-            {results.map(({ person, rate }, index) => <ProfileCard key={person.slug} person={person} rate={rate} eager={index === 0} />)}
+            {results.map(({ person, rate }, index) => <ProfileCard key={person.slug} person={person} rate={rate} origin={exploreHref(filters)} eager={index === 0} />)}
           </div>}
         </div>
       </div>

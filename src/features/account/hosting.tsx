@@ -15,7 +15,7 @@ export function Rates({ data, patch }: DraftProps) {
     patch({ rates: { ...data.rates, [id]: { ...data.rates[id], ...change } } });
   }
   return <>
-    <p>Define tu precio por servicio en MXN. La comisión se descuenta de ese monto. El ingreso es una estimación.</p>
+    <p>Fija el precio en MXN. El ingreso estimado ya descuenta la comisión.</p>
     {data.plans.map((id) => {
       const offer = data.rates[id];
       const price = Number(offer.price);
@@ -45,7 +45,7 @@ export function Weekly({ data, patch }: DraftProps) {
     patch({ weekly: data.weekly.map((day, i) => i === index ? { ...day, ...change } : day) });
   }
   return <>
-    <p>Marca los días en que quieres recibir solicitudes y ajusta los horarios. Usamos la hora del Centro de México.</p>
+    <p>Elige tus horarios en la hora del centro de México.</p>
     <div className="weekly-list">{data.weekly.map((day, index) => {
       const label = weekdays[index];
       return <div key={label} className="weekly-row">
@@ -62,7 +62,7 @@ export function Weekly({ data, patch }: DraftProps) {
 
 export function Photos({ data, patch }: DraftProps) {
   return <>
-    <p>Elige quién podrá ver tus fotos. Esta vista previa usa únicamente material de demostración.</p>
+    <p>Elige quién podrá ver tus fotos. Usamos un retrato de ejemplo.</p>
     <div className="account-preview">
       {data.privacy === "publica" ?
         <Image src="/media/fase-1-2/lucia.webp" alt="Retrato sintético de ejemplo" fill sizes="260px" /> :
@@ -94,7 +94,7 @@ export function Review({ data, edit }: { data: Draft; edit: (stage: Stage) => vo
     ["Fotografías", [privacyOptions[data.privacy].join(" · ")]],
   ];
   return <>
-    <p className="account-note">La publicación real requerirá verificar tu identidad y mayoría de edad y revisar el perfil. Al finalizar, este borrador se descarta.</p>
+    <p className="account-note">Crear tu cuenta no publica tu perfil. Para publicarlo tendrás que verificar tu identidad y mayoría de edad y solicitar autorización. En esta prueba no se envía la solicitud.</p>
     <div className="account-review">{items.map(([label, lines]) => <section key={label}>
       <div><h2>{label}</h2>
         <button className="text-button" type="button" aria-label={"Editar " + label} onClick={() => edit(label)}>

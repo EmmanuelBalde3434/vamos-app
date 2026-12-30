@@ -1,3 +1,5 @@
+import "../(cuenta)/account.css";
+import "./community.css";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 

@@ -3,10 +3,22 @@ import type { Mode, Privacy, Role } from "./types";
 
 export type Journey = Extract<Role, "cliente" | "acompanante">;
 export const journeys = {
-  cliente: ["Cuenta", "Correo", "Perfil básico", "Preferencias", "Identidad", "Bienvenida"],
-  acompanante: ["Cuenta", "Identidad", "Perfil público", "Experiencias", "Tarifas", "Disponibilidad", "Fotografías", "Revisión"],
+  cliente: [["Cuenta"], ["Bienvenida"]],
+  acompanante: [
+    ["Cuenta"], ["Identidad", "Perfil público"], ["Experiencias", "Tarifas"],
+    ["Disponibilidad", "Fotografías"], ["Revisión"],
+  ],
 } as const;
-export type Stage = (typeof journeys)[Journey][number];
+export type Stage = (typeof journeys)[Journey][number][number] | "Perfil básico";
+
+export function blockIssue(stages: readonly Stage[], data: Draft) {
+  for (const stage of stages) {
+    const issue = stageIssue(stage, data);
+    if (issue) return issue;
+  }
+  return "";
+}
+
 export const weekdays = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 export const modalities: Record<Mode, string> = { presencial: "Presencial", virtual: "Virtual" };
 export const privacyOptions: Record<Privacy, [string, string]> = {
@@ -45,7 +57,7 @@ export function stageIssue(stage: Stage, data: Draft) {
   if (stage === "Perfil básico" || stage === "Perfil público") {
     if (data.name.trim().length < 2) return "Escribe un nombre público de al menos dos caracteres.";
     if (stage === "Perfil público") {
-      if (!data.intro.trim()) return "Escribe una breve presentación de prueba.";
+      if (!data.intro.trim()) return "Escribe una breve presentación.";
       if (!data.city) return "Selecciona tu ciudad.";
       if (!data.interests.trim() || !data.languages.trim()) return "Incluye al menos un interés y un idioma.";
       if (!data.modes.length) return "Elige al menos una modalidad.";

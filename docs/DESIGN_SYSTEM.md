@@ -1,4 +1,4 @@
-# Sistema de diseño · Versión 1.3
+# Sistema de diseño · Versión 1.4.1
 
 **¿Vamos?** · Tú eliges el plan, nosotros conectamos.
 
@@ -24,16 +24,37 @@ El coral de los botones y el gris secundario se oscurecieron para dar más contr
 - **Acceso.** Un panel de hasta 466 px reúne la marca, el indicador 18+, las dos declaraciones, los documentos y las acciones. La aceptación conserva la versión de los términos `demo-1.1`. Es una declaración local de edad.
 - **Portada.** El buscador combina plan, lugar y fecha. Las cuatro categorías pasan a dos columnas en móvil. Los pasos de uso y las medidas de seguridad se organizan en grupos de tres.
 - **Explorador.** El icono de cuadrícula identifica Todos y la brújula identifica Experiencias. Los filtros se agrupan en un diálogo hasta 920 px. El catálogo usa cuatro columnas por encima de 1190 px, tres hasta ese ancho, dos hasta 920 px y una hasta 530 px.
-- **Tarjeta.** La foto abre el perfil y el corazón gestiona favoritos. Cada tarjeta incluye la etiqueta «Perfil demo». El precio inicial y los minutos pertenecen a la misma opción disponible. El orden por precio utiliza esa tarifa después de aplicar los filtros.
+- **Tarjeta.** La foto abre el perfil y el corazón gestiona favoritos. Cada tarjeta indica «Perfil ilustrativo» y nombra el servicio que corresponde a la tarifa. El precio inicial y los minutos pertenecen a la misma opción disponible. El orden por precio utiliza esa tarifa después de aplicar los filtros.
 - **Privacidad.** Los perfiles privados y protegidos muestran un candado y una explicación del permiso. No se incluyen archivos de fotos restringidas. La solicitud de acceso es una simulación.
 
 La ruta `/sistema` reúne los ejemplos en desarrollo. Consulta [los estilos base](../src/app/globals.css), [el catálogo y perfil](../src/app/marketplace.css) y [el acceso y los documentos](../src/app/public-pages.css).
 
 ## Inicio de sesión e incorporación
 
-Las rutas de cuenta conservan el logotipo, las fuentes locales y el color de acción de la versión 1.2. La cabecera identifica la demostración. El acceso y la recuperación concentran el formulario en una columna. En el registro, una lista lateral muestra las etapas en escritorio. Hasta 790 px se sustituye por el nombre del recorrido, el paso actual y la barra de avance.
+La cabecera conserva el logotipo y reúne el aviso de acceso anticipado y uso de datos ficticios. El inicio de sesión coloca el formulario junto a una escena de mercado con un pie de foto sobre fondo cálido. Hasta 880 px se omite la imagen. Las cuentas de prueba se despliegan debajo del formulario. La recuperación mantiene una columna de hasta 416 px.
+
+Las modalidades reutilizan las escenas de la caminata y el parque. Hasta 640 px el recorte queda al lado del texto. La incorporación indica el paso con segmentos horizontales y texto. Los formularios de cuenta se limitan a 536 px y la disponibilidad comparte espacio con la privacidad en pantallas amplias.
+
+<details>
+<summary>Fotografía de inicio de sesión · ImageGen integrado</summary>
+
+Archivo [bienvenida.webp](../public/media/bienvenida.webp) de 1122 × 1402 px. Prompt de generación original
+
+```text
+A vertical 4:5 lifestyle editorial photograph for a Mexican social outings app. A joyful spontaneous shared moment between two contemporary adult Mexican friends at a sunny outdoor vinyl record flea market in Mexico City in a leafy neighborhood. Two women, one with dark curly hair, light brown skin, wearing a coral red T-shirt and subtle gold hoops; her friend with straight dark hair, medium brown skin and an open light blue cotton shirt over a white top. Late twenties and early thirties. Candid waist-up medium shot, standing side by side facing slightly inward, a genuine funny laugh exchanging glances over finding a vintage vinyl record with an abstract graphic sleeve in the record bins. Both faces fully inside the center of the frame, some room around their heads for cropping, no one looking at the camera. Real documentary film photography, beautiful authentic skin texture and everyday style, warm bright natural late afternoon daylight, background of leafy trees and market stalls softly out of focus. Art directed but very unposed, relaxed real human expressions, inviting. No writing, no typography, no logos or watermarks.
+```
+
+</details>
 
 Los campos tienen etiquetas visibles y los errores reciben el foco. Los selectores de varias opciones anuncian su estado con `aria-pressed`. Los niveles de privacidad usan opciones de selección única. Solo la opción pública incluye el retrato sintético de ejemplo. El registro comienza con el acceso privado. El [estilo de las pantallas de cuenta](../src/app/%28cuenta%29/account.css) reutiliza las variables globales.
+
+## Navegación, mensajería y cuenta
+
+La barra principal enlaza Explorar, Favoritos, Mis reservaciones y Mensajes. Hasta 970 px se usa la barra inferior con Perfil como quinto destino. La cabecera móvil agrupa las opciones de acceso y ayuda. La barra inferior reserva espacio para los controles del sistema. Hasta 760 px el directorio cede su lugar al hilo activo. Los filtros se presentan como panel inferior hasta 920 px.
+
+El coral identifica acciones, selección y foco. Las áreas de conversación y la lista de pasos usan neutros. Las fotos protegidas se sustituyen también en el directorio y en las reservaciones. Los estilos específicos están en [community.css](../src/app/%28marketplace%29/community.css).
+
+La [portada de baile](../public/media/baile.webp) de la versión 1.4 se generó con ImageGen y se exportó a WebP de 1440 × 810 px. El [diagnóstico de la versión](VERSION_1_4.md) incluye el inventario revisado y el encargo original.
 
 ## Fotografía de la versión 1.2
 

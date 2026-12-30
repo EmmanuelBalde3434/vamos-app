@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, CameraOff, LockKeyhole, Star } from "lucide-react";
+import { CameraOff, LockKeyhole, Star } from "lucide-react";
 import { mxn } from "@/domain/booking";
 import { cityName } from "@/domain/config";
 import { startingRate, type Rate } from "@/domain/explore";
 import type { Profile } from "@/domain/types";
 import { Favorite } from "./favorite";
-
-const weekdays = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 
 export function PrivacyVisual({ privacy }: { privacy: Profile["privacy"] }) {
   const Icon = privacy === "publica" ? CameraOff : LockKeyhole;
@@ -21,12 +19,13 @@ export function PrivacyVisual({ privacy }: { privacy: Profile["privacy"] }) {
   );
 }
 
-export function ProfileCard({ person, rate, eager = false }: { person: Profile; rate?: Rate; eager?: boolean }) {
+export function ProfileCard({ person, rate, origin, eager = false }: { person: Profile; rate?: Rate; origin?: string; eager?: boolean }) {
   const portrait = person.photos[0];
-  const modes = new Set(person.services.map((service) => service.mode));
-  const modeLabel = modes.size > 1 ? "Presencial y virtual" : modes.has("virtual") ? "Virtual" : "Presencial";
-  const { price, minutes } = rate ?? startingRate(person.services.flatMap((service) => service.options));
-  const href = "/perfil/" + person.slug;
+  const { price, minutes, service } = rate ?? startingRate(person.services.flatMap((item) =>
+    item.options.map((option) => ({ ...option, service: item }))));
+  const params = new URLSearchParams({ servicio: service.id, duracion: String(minutes) });
+  if (origin) params.set("desde", origin);
+  const href = "/perfil/" + person.slug + "?" + params;
   return (
     <article className="profile-card">
       <div className="profile-card-image">
@@ -39,14 +38,10 @@ export function ProfileCard({ person, rate, eager = false }: { person: Profile; 
         {person.rating ? <span className="rating"><Star size={14} fill="currentColor" aria-hidden="true" />
           <span className="sr-only">Valoración ilustrativa</span>{person.rating.toFixed(1)}</span> : <span className="new-profile">Sin reseñas</span>}
       </div>
-      <p className="card-location">{cityName(person.city)} · {modeLabel}</p>
-      <p className="card-interests">{person.interests.join(" · ")}</p>
-      <p className="card-availability"><CalendarDays size={15} aria-hidden="true" /><span className="sr-only">Días disponibles </span>{person.schedule.days.map((day) => weekdays[day]).join(", ")}</p>
+      <p className="card-location">{cityName(person.city)} · {service.mode === "virtual" ? "En línea" : "Presencial"}</p>
+      <p className="card-plan">{service.name}</p>
       <p className="card-rate">Desde <strong>{mxn(price)} MXN · {minutes} min</strong></p>
-      <div className="card-bottom">
-        <span className="demo-label">Perfil demo</span>
-        <Link className="line-link" href={href} aria-label={"Ver perfil de " + person.name}>Ver perfil</Link>
-      </div>
+      <span className="illustrative">Perfil ilustrativo</span>
     </article>
   );
 }

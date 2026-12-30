@@ -9,7 +9,7 @@ function press(page: Page, name: string) {
 
 const next = (page: Page) => press(page, "Continuar");
 const fillExample = (page: Page) => press(page, "Usar datos de ejemplo");
-const create = (page: Page) => press(page, "Crear cuenta demo");
+const create = (page: Page) => press(page, "Crear mi perfil");
 const password = (page: Page) => page.getByLabel("Contraseña", { exact: true });
 const confirmation = (page: Page) => page.getByLabel("Confirmar contraseña", { exact: true });
 
@@ -55,7 +55,7 @@ test("sesión de cliente, errores, retorno a favoritos, persistencia y salida", 
   await expect(page.getByText("Próximamente")).toBeVisible();
   await press(page, "Iniciar sesión");
   await expect(page.getByRole("main").getByRole("alert")).toContainText("correo electrónico válido");
-  await press(page, "Cliente demo");
+  await press(page, "Dani Cliente");
   await press(page, "Mostrar contraseña");
   await expect(password(page)).toHaveAttribute("type", "text");
   await press(page, "Ocultar contraseña");
@@ -63,11 +63,11 @@ test("sesión de cliente, errores, retorno a favoritos, persistencia y salida", 
   await press(page, "Iniciar sesión");
   await expect(page.getByRole("main").getByRole("alert")).toContainText("no coinciden");
   expect(await storage(page)).not.toContain("EjemploSoloLocal");
-  await press(page, "Cliente demo");
+  await press(page, "Dani Cliente");
   await press(page, "Iniciar sesión");
   await expect(page).toHaveURL((url) => url.pathname + url.search === href);
   await page.reload();
-  await press(page, "Demo · Cliente");
+  await press(page, "Mi cuenta");
   await press(page, "Cerrar sesión");
   await expect(page.locator(".nav-actions")).toContainText("Iniciar sesión");
   expect(await page.evaluate(() => sessionStorage.getItem("vamos:recorrido"))).toBeNull();
@@ -89,7 +89,7 @@ test("registro de cliente en móvil con retroceso, preferencias opcionales y rei
   await expect(page.getByRole("main").getByRole("alert")).toContainText("no coinciden");
   await confirmation(page).fill("ContraseñaIlustrativa");
   await create(page);
-  await press(page, "Simular confirmación");
+  await press(page, "Continuar sin enviar correo");
   await page.getByLabel("Nombre público").fill("Cielo");
   await next(page);
   await page.getByLabel("Ciudad").selectOption("qro");
@@ -108,7 +108,7 @@ test("registro de cliente en móvil con retroceso, preferencias opcionales y rei
   const saved = await storage(page);
   for (const value of ["ContraseñaIlustrativa", "Cielo", "cliente@vamos.test"]) expect(saved).not.toContain(value);
   await press(page, "Abrir menú");
-  await press(page, "Demo · Cliente");
+  await press(page, "Mi cuenta");
   await page.getByRole("link", { name: "Reiniciar recorrido" }).click();
   await expect(page.getByRole("button", { name: /Quiero ofrecer/ })).toBeVisible();
   expect(await page.evaluate(() => sessionStorage.getItem("vamos:recorrido"))).toBeNull();
@@ -119,7 +119,7 @@ test("el cliente puede comenzar a explorar con su ciudad y un plan elegido", asy
   await page.getByRole("button", { name: /Quiero encontrar/ }).click();
   await fillExample(page);
   await create(page);
-  await press(page, "Simular confirmación");
+  await press(page, "Continuar sin enviar correo");
   await next(page);
   await page.getByLabel("Ciudad").selectOption("gdl");
   await page.getByRole("button", { name: /Videollamadas/ }).click();
@@ -191,10 +191,10 @@ test("acompañante configura varios servicios, tarifa, disponibilidad, fotos y r
   await first.getByLabel("Precio").fill("400");
   await press(page, "Volver al resumen");
   await expect(page.getByText(/Café · Presencial/)).toContainText(mxn(quote(400).hostIncome));
-  await press(page, "Finalizar demo");
+  await press(page, "Terminar y explorar");
   await expect(page).toHaveURL(/\/explorar$/);
   await press(page, "Abrir menú");
-  await expect(page.getByRole("button", { name: "Demo · Acompañante" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mi cuenta" })).toBeVisible();
 });
 
 test("recuperación de prueba con enlaces inválidos y vencidos, sin enviar datos", async ({ page }) => {
@@ -204,11 +204,11 @@ test("recuperación de prueba con enlaces inválidos y vencidos, sin enviar dato
   await press(page, "Solicitar otro enlace");
   await page.getByLabel("Correo electrónico").fill("cuenta@vamos.test");
   await press(page, "Solicitar recuperación");
-  await press(page, "Simular enlace expirado");
+  await press(page, "Ver un enlace expirado");
   await expect(page.getByText("El enlace expiró")).toBeVisible();
   await press(page, "Solicitar otro enlace");
   await press(page, "Solicitar recuperación");
-  await press(page, "Abrir enlace de prueba");
+  await press(page, "Abrir enlace de ejemplo");
   await page.getByLabel("Nueva contraseña", { exact: true }).fill("solo");
   await press(page, "Restablecer contraseña");
   await expect(page.getByRole("main").getByRole("alert")).toContainText("8 caracteres");
@@ -216,7 +216,7 @@ test("recuperación de prueba con enlaces inválidos y vencidos, sin enviar dato
   await page.getByLabel("Nueva contraseña", { exact: true }).fill("EjemploTemporal");
   await confirmation(page).fill("EjemploTemporal");
   await press(page, "Restablecer contraseña");
-  await expect(page.getByText("Simulación completada")).toBeVisible();
+  await expect(page.getByText("Recorrido completado")).toBeVisible();
   await page.getByRole("link", { name: "Volver a iniciar sesión" }).click();
   await expect(page).toHaveURL(/iniciar-sesion$/);
   expect(await storage(page)).not.toContain("EjemploTemporal");
@@ -230,18 +230,18 @@ test("los retornos solo permiten rutas del marketplace", async ({ page }) => {
     expect(marketDestination(target)).toBe("/");
   }
   await page.goto("/iniciar-sesion?continuar=https%3A%2F%2Fotro.test");
-  await press(page, "Acompañante demo");
+  await press(page, "Sol Acompañante");
   await press(page, "Iniciar sesión");
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("button", { name: "Demo · Acompañante" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mi cuenta" })).toBeVisible();
 });
 
 test("inicio de sesión desde conversación y reservación conserva el origen", async ({ page }) => {
   await page.goto("/perfil/valeria");
   await expect(page.locator("#reservar .demo-access").getByRole("link", { name: "Crear cuenta" })).toHaveAttribute("href", /%23reservar/);
-  await press(page, "Conversación demo");
+  await press(page, "Abrir conversación");
   await page.getByRole("dialog").getByRole("link", { name: "Iniciar sesión" }).click();
-  await press(page, "Cliente demo");
+  await press(page, "Dani Cliente");
   await press(page, "Iniciar sesión");
   await expect(page.getByRole("dialog")).toContainText("Conversación con Valeria");
   await press(page, "Cerrar diálogo");

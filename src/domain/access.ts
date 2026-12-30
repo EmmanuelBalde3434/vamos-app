@@ -31,7 +31,7 @@ export function accessDestination(value: unknown, allowAccount = true) {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || /[\\\u0000-\u0020]/.test(value)) return "/";
   try {
     const url = new URL(value, returnOrigin);
-    const marketRoute = /^\/(?:explorar|sistema|perfil\/[a-z0-9-]+)?\/?$/.test(url.pathname);
+    const marketRoute = /^\/(?:explorar|sistema|mi-cuenta|mensajes|reservaciones|perfil\/[a-z0-9-]+)?\/?$/.test(url.pathname);
     const accountRoute = allowAccount && /^\/(?:iniciar-sesion|registro|recuperar-contrasena)$/.test(url.pathname);
     if (url.origin !== returnOrigin || url.pathname.startsWith("//") || !(marketRoute || accountRoute)) return "/";
     return url.pathname + url.search + url.hash;

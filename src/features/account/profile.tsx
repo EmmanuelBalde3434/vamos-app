@@ -20,7 +20,7 @@ export function City({ data, patch }: DraftProps) {
   </label>;
 }
 
-export function ProfileFields({ host, ...props }: DraftProps & { host: boolean }) {
+export function ProfileFields({ host, onboarding = false, ...props }: DraftProps & { host: boolean; onboarding?: boolean }) {
   const { data, patch } = props;
   function changeMode(mode: Mode) {
     const modes = toggle(data.modes, mode);
@@ -32,14 +32,16 @@ export function ProfileFields({ host, ...props }: DraftProps & { host: boolean }
   }
 
   return <>
-    <p>Usa datos ficticios. Evita incluir direcciones, apellidos o información de contacto.</p>
-    <PublicName {...props} />
+    {onboarding ? <div className="account-pair"><PublicName {...props} /><City {...props} /></div> : <>
+      <p>Usa datos ficticios. Evita incluir direcciones, apellidos o información de contacto.</p>
+      <PublicName {...props} />
+    </>}
     <label className="account-field">Presentación personal{!host && " (opcional)"}
-      <textarea value={data.intro} rows={3} maxLength={300} required={host}
+      <textarea value={data.intro} rows={onboarding ? 2 : 3} maxLength={300} required={host}
         placeholder="Me encanta descubrir lugares nuevos y practicar idiomas." onChange={(e) => patch({ intro: e.target.value })} />
     </label>
     {host && <>
-      <City {...props} />
+      {!onboarding && <City {...props} />}
       <div className="account-pair">
         <label className="account-field">Intereses<input required maxLength={100} placeholder="Cine, arte" value={data.interests} onChange={(e) => patch({ interests: e.target.value })} /></label>
         <label className="account-field">Idiomas<input required maxLength={100} placeholder="Español, inglés" value={data.languages} onChange={(e) => patch({ languages: e.target.value })} /></label>
@@ -76,10 +78,8 @@ export function Plans({ data, patch, host }: DraftProps & { host: boolean }) {
 }
 
 export function Identity() {
-  return <div className="account-stack">
-    <ShieldCheck size={36} className="account-symbol" aria-hidden="true" />
-    <p>Confirmar la edad y la identidad ayudará a proteger a ambas personas y a evitar suplantaciones.</p>
-    <p>La verificación real será necesaria antes de habilitar conversaciones privadas, fotos protegidas o reservaciones reales.</p>
-    <p className="account-note">En esta demo no pedimos documentos ni acceso a tu cámara. Continuar no verifica tu identidad.</p>
+  return <div className="identity-note">
+    <ShieldCheck size={22} aria-hidden="true" />
+    <p>Para conversar en privado, ver fotos protegidas o reservar será necesario verificar tu identidad y mayoría de edad. La simulación no te verifica.</p>
   </div>;
 }

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./accepted-market";
 
-for (const route of ["/", "/explorar", "/perfil/valeria", "/registro", "/registro?tipo=cliente", "/iniciar-sesion", "/recuperar-contrasena"]) {
+for (const route of ["/", "/explorar", "/perfil/valeria", "/registro", "/registro?tipo=cliente", "/iniciar-sesion", "/recuperar-contrasena", "/mi-cuenta", "/mensajes?perfil=mariana", "/reservaciones"]) {
   test("auditoría automatizada de accesibilidad en " + route, async ({ page }) => {
     await page.goto(route);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div className="footer-brand"><Wordmark /><p>{brand.slogan}</p></div>
+          <div className="footer-brand"><Wordmark /><p>{brand.slogan}</p><Link href="/mi-cuenta">Mi cuenta</Link></div>
           <nav aria-label="Categorías en el pie de página">
             <h2>Explorar</h2>
             {categories.map((category) => <Link key={category.id} href={exploreHref({ categoria: category.id })}>{category.label}</Link>)}
@@ -26,7 +26,7 @@ export function Footer() {
             {legalSlugs.map((slug) => <Link key={slug} href={"/legal/" + slug}>{legalDocuments[slug].shortTitle}</Link>)}
           </nav>
         </div>
-        <div className="footer-bottom"><p>¿Vamos? · México</p><p>Demostración local · 18 años o más</p></div>
+        <div className="footer-bottom"><p>¿Vamos? · México</p><p>Acceso anticipado · Solo mayores de 18 años</p></div>
       </div>
     </footer>
   );

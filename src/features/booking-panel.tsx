@@ -1,17 +1,23 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { AccountLinks } from "@/components/account-links";
 import { useState } from "react";
 import { CalendarDays, CircleCheck } from "lucide-react";
-import { getDemoState, updateDemo, useDemoState } from "@/demo/local-state";
+import { cancelBooking, getDemoState, updateDemo, useDemoState } from "@/demo/local-state";
 import { addDays, dateLabel, mxn, overlaps, quote, timesFor, today, upcomingDates } from "@/domain/booking";
 import { business } from "@/domain/config";
 import type { Booking, Profile } from "@/domain/types";
 
 export function BookingPanel({ person, referenceTime }: { person: Profile; referenceTime: string }) {
-  const [serviceId, setService] = useState(person.services[0].id);
-  const [duration, setDuration] = useState(person.services[0].options[0].minutes);
-  const [date, setDate] = useState("");
+  const query = useSearchParams();
+  const initial = person.services.find((item) => item.id === query.get("servicio")) ?? person.services[0];
+  const initialRate = initial.options.find((item) => item.minutes === Number(query.get("duracion"))) ?? initial.options[0];
+  const origin = query.get("desde");
+  const proposed = origin?.startsWith("/explorar?") ? new URLSearchParams(origin.split("?")[1]).get("fecha") : null;
+  const [serviceId, setService] = useState(initial.id);
+  const [duration, setDuration] = useState(initialRate.minutes);
+  const [date, setDate] = useState(proposed && timesFor(person, proposed, initialRate.minutes, new Date(referenceTime)).length ? proposed : "");
   const [time, setTime] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState("");
@@ -45,7 +51,7 @@ export function BookingPanel({ person, referenceTime }: { person: Profile; refer
     };
     updateDemo((state) => ({ ...state, bookings: [record, ...state.bookings] }));
     setTime("");
-    setConfirmation("Solicitud de demostración guardada. No se realizará ningún cobro ni encuentro real.");
+    setConfirmation("Solicitud guardada en este navegador. No se realizará ningún cobro ni encuentro real.");
   }
 
   function selectDate(value: string) {
@@ -57,7 +63,7 @@ export function BookingPanel({ person, referenceTime }: { person: Profile; refer
   return (
     <section id="reservar" className="booking-panel" aria-labelledby="booking-title" tabIndex={-1}>
       <div className="booking-heading"><CalendarDays size={23} aria-hidden="true" /><h2 id="booking-title">Solicita un plan</h2></div>
-      <p className="muted">Reservación de demostración</p>
+      <p className="muted">{service.mode === "virtual" ? "En línea" : "Lugar público"} · {option.minutes} min · {mxn(option.price)} MXN</p>
       <form onSubmit={(event) => { event.preventDefault(); confirm(); }}>
         <label>Experiencia<select name="experiencia" value={serviceId} onChange={(event) => {
           const next = person.services.find((item) => item.id === event.target.value);
@@ -87,9 +93,10 @@ export function BookingPanel({ person, referenceTime }: { person: Profile; refer
           <dl><div><dt>Comisión de ¿Vamos?</dt><dd>{mxn(amounts.commission)}</dd></div>
           <div><dt>Ingreso del perfil</dt><dd>{mxn(amounts.hostIncome)}</dd></div></dl>
         </details>
-        <button className="button" type="submit" disabled={!time}>Confirmar solicitud demo</button>
+        <p className="booking-warning">Acceso anticipado. Solo guardarás un ejemplo en este navegador. No habrá cobro ni encuentro real.</p>
+        <button className="button" type="submit" disabled={!time}>Guardar solicitud</button>
       </form>
-      <AccountLinks origin={"/perfil/" + person.slug + "#reservar"} />
+      <AccountLinks origin={"/perfil/" + person.slug + (query.size ? "?" + query : "") + "#reservar"} />
       {error && <p className="error" role="alert">{error}</p>}
       {confirmation && <p className="notice" role="status"><CircleCheck size={18} aria-hidden="true" />{confirmation}</p>}
       {personBookings.length > 0 && <div className="local-bookings">
@@ -98,8 +105,8 @@ export function BookingPanel({ person, referenceTime }: { person: Profile; refer
           <span>{booking.service}<small>{dateLabel(booking.date)} · {booking.time}</small></span>
           <button type="button" className="text-button" aria-label={"Cancelar " + booking.service + " del " + dateLabel(booking.date) + " a las " + booking.time}
             onClick={() => {
-              updateDemo((state) => ({ ...state, bookings: state.bookings.map((item) => item.id === booking.id ? { ...item, status: "cancelada" } : item) }));
-              setConfirmation("Solicitud de demostración cancelada.");
+              cancelBooking(booking.id);
+              setConfirmation("Solicitud cancelada.");
             }}>Cancelar</button>
         </li>)}</ul>
       </div>}

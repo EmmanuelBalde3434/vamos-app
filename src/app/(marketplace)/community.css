@@ -1,0 +1,176 @@
+.bottom-bar, .site-nav .support-links, .jump-booking { display: none; }
+.nav-links a[aria-current] { color: var(--action); }
+.nav-actions .dialog { overflow-wrap: anywhere; }
+.account-shortcuts { display: grid; margin-block: 12px; }
+.account-shortcuts a { padding: 12px 0; font-weight: 700; border-top: 1px solid var(--line); }
+.account-shortcuts a:hover { color: var(--action); }
+.active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.active-filters button { display: flex; align-items: center; gap: 9px; min-height: 38px; border-radius: 22px; background: var(--warm); padding: 6px 13px; color: var(--action-hover); font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+.active-filters button:hover { box-shadow: inset 0 0 0 1px var(--action); }
+.result-note::before { content: " · "; }
+.result-note { font-size: .85rem; color: var(--muted); }
+.profile-days { margin-top: 5px; }
+.booking-warning, .early-copy { font-size: .875rem; color: var(--muted); line-height: 1.5; }
+.booking-warning { padding: 10px 12px; border-radius: 10px; color: var(--ink); background: var(--warm); }
+@media (max-width: 1100px) {
+  .desktop-links svg { display: none; }
+}
+@media (max-width: 970px) {
+  .site-nav .desktop-links { display: none; }
+  .site-nav .support-links { display: grid; }
+  .site-nav.open { z-index: 15; max-height: 70dvh; overflow: auto; }
+  .bottom-bar {
+    position: fixed;
+    z-index: 12;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding: 4px max(5px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    background: var(--white);
+  }
+  .bottom-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; font-size: clamp(.68rem, 3vw, .8rem); color: var(--muted); font-weight: 700; }
+  .bottom-bar a[aria-current] { color: var(--action); font-weight: 800; }
+  .bottom-bar a[aria-current] svg { stroke-width: 2.6; }
+  body:has(.bottom-bar) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  html:has(.bottom-bar) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .dialog:has(.filter-fields) { margin: auto auto 0; width: 100%; max-width: 100%; padding: 20px 20px calc(18px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; max-height: 93dvh; }
+  .dialog .filter-fields { margin-top: 14px; }
+}
+@media (max-width: 760px) {
+  .jump-booking { display: inline-flex; }
+  .result-note::before { content: ""; }
+  .result-note { display: block; max-width: 17ch; font-size: .77rem; }
+  .result-bar label { flex-direction: column; align-items: end; gap: 0; }
+  .result-bar select { min-height: 36px; }
+  .profile-intro { gap: 18px; }
+  .profile-contact .button { flex: 1 1 auto; }
+  .service-list ul { grid-column: 1 / -1; }
+  .gallery-full { aspect-ratio: 1; }
+  .profile-masthead { margin-bottom: 16px; }
+}
+@media (max-width: 530px) {
+  .explorer-tools .catalog-search { flex-basis: 100%; }
+  .active-filters button { min-height: 44px; }
+}
+
+/* Mensajes */
+.inbox { margin-top: 22px; display: grid; grid-template-columns: minmax(255px, 31%) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 19px; }
+.directory { padding: 16px; min-width: 0; max-height: 76dvh; overflow-y: auto; border-right: 1px solid var(--line); }
+.directory-search { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; background: var(--neutral); padding-inline: 12px; border-radius: 12px; }
+.directory-search input { min-width: 0; border: 0; padding-inline: 0; background: transparent; }
+.directory > p { padding: 12px 6px; color: var(--muted); font-size: .93rem; }
+.directory > a, .thread-head, .account-person { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.directory > a { border-radius: 12px; padding: 12px; }
+.directory > a:hover, .account-sections a:hover { background: var(--neutral); }
+.directory > a[aria-current], .account-sections a[aria-current] { background: var(--warm); color: var(--action-hover); }
+.directory > a > div { display: grid; min-width: 0; }
+.directory small, .thread-head small, .directory time, .account-person small { display: block; color: var(--muted); font-size: .86rem; }
+.directory time { font-size: .75rem; }
+.directory small { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.person-avatar, .account-person > span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--neutral); overflow: hidden; flex: none; }
+.person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.inbox .empty { align-content: center; min-height: 400px; }
+.inbox .empty p { max-width: 40ch; color: var(--muted); }
+.inbox .thread { padding: clamp(16px, 2vw, 28px); }
+.thread { display: flex; min-width: 0; flex-direction: column; gap: 12px; }
+.thread-head:focus { outline: none; }
+.thread-head .line-link { margin-left: auto; font-size: .86rem; text-align: right; }
+.thread-head .thread-back { display: none; }
+.messages {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  height: clamp(220px, 35dvh, 480px);
+  max-height: 52dvh;
+  overflow: auto;
+  padding: 18px;
+  background: var(--neutral);
+  border-radius: 15px;
+}
+.messages li {
+  align-self: start;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 15px 15px 15px 3px;
+  max-width: 83%;
+  overflow-wrap: anywhere;
+  font-size: .97rem;
+}
+.messages p { white-space: pre-wrap; }
+.messages .own-message { align-self: end; border-radius: 15px 15px 3px; background: #ffe5de; }
+.messages small { display: block; color: #65585b; font-size: .77rem; }
+.own-message small { text-align: right; margin-top: 3px; }
+.message-form { display: flex; align-items: center; gap: 10px; }
+.message-form textarea { border-radius: 15px; min-height: 46px; max-height: 126px; field-sizing: content; }
+.message-form .button { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+.chat-privacy { padding: 12px 15px; background: var(--neutral); border-radius: 12px; }
+.chat-privacy h3 { display: inline-flex; gap: 7px; align-items: center; font-size: 1rem; }
+.chat-privacy p { font-size: .87rem; }
+.chat-privacy button { margin-top: 6px; }
+.chat-privacy summary { font-size: .9rem; }
+.micro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 15px; }
+.micro-actions .text-button { font-size: .86rem; color: var(--ink); }
+.thread .demo-access { border-top: 1px solid var(--line); }
+.dialog:has(.thread) { width: min(94vw, 610px); max-height: 94dvh; }
+.dialog .messages { height: clamp(160px, 24dvh, 320px); }
+
+/* Cuenta y reservaciones */
+.account-columns { display: grid; grid-template-columns: 228px minmax(0, 1fr) 226px; align-items: start; gap: clamp(18px, 3vw, 42px); margin-top: 26px; }
+.account-columns aside { min-width: 0; }
+.account-sections { scroll-padding-inline: 8px; }
+.account-person { padding-bottom: 16px; overflow-wrap: anywhere; }
+.account-person > span { background: var(--warm); color: var(--action); font: 780 1.25rem var(--brand-font); }
+.account-sections, .activity-links { display: grid; gap: 4px; }
+.account-sections a, .activity-links a { min-height: 46px; padding: 9px 10px; display: flex; gap: 9px; align-items: center; font-weight: 680; font-size: .93rem; border-radius: 10px; }
+.account-sections svg, .activity-links svg { flex: none; }
+.activity-links a { padding-inline: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+.activity-links a:hover { color: var(--action); }
+.activity-links strong { margin-left: auto; }
+.account-activity h2 { font-size: 1.35rem; margin-bottom: 10px; }
+.account-logout { font-size: .92rem; margin: 14px 10px 0; }
+.account-columns .personal-content { border: none; border-radius: 0; box-shadow: none; padding: 0 0 20px; }
+.personal-content h2 { margin-bottom: 20px; font-size: 1.75rem; }
+.personal-content .account-form > .button { justify-self: start; }
+.account-guest { max-width: 540px; margin-block: 28px; }
+.account-guest p { margin-block: 12px; }
+.account-guest h2 { margin-block: 24px 8px; font-size: 1.35rem; }
+.account-guest .demo-access { justify-content: flex-start; }
+.reservations { max-width: 930px; }
+.reservations > p { margin-block: 12px 20px; max-width: 66ch; }
+.reservations article { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.reservations article h2 { font-size: 1.4rem; }
+.reservations article p { font-size: .94rem; }
+.booking-actions { display: grid; gap: 6px; align-self: center; font-size: .91rem; }
+@media (max-width: 1080px) {
+  .account-columns { grid-template-columns: 214px minmax(0, 1fr); }
+  .account-activity { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .account-columns { display: flex; flex-direction: column; align-items: stretch; margin-top: 16px; }
+  .account-columns aside { display: contents; }
+  .account-person { padding-bottom: 0; }
+  .account-sections { display: flex; overflow-x: auto; padding: 4px 3px; border-block: 1px solid var(--line); }
+  .account-sections a { flex: none; font-size: .88rem; }
+  .account-logout { order: 5; margin: 0; align-self: flex-start; }
+  .personal-content .account-form > .button { justify-self: stretch; }
+  .inbox { display: block; border: 0; margin-top: 14px; }
+  .directory { padding: 0; border: 0; max-height: none; }
+  .inbox .empty { min-height: auto; }
+  .inbox.has-thread .directory { display: none; }
+  .messages-page:has(.has-thread) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .inbox .thread { padding: 0; }
+  .thread-head .thread-back { display: inline-flex; }
+  .thread-head { gap: 8px; }
+  .thread-head .person-avatar { width: 36px; height: 36px; }
+  .thread-head .line-link { max-width: 9ch; }
+  .thread-head small { font-size: .79rem; }
+  .thread .micro-actions { gap: 4px 12px; }
+  .messages-page:has(.has-thread) { padding-top: 0; }
+  .messages-page .messages { height: clamp(170px, 100dvh - 445px, 470px); padding: 12px; }
+  .dialog:has(.thread) { width: 100%; max-width: none; margin: auto 0 0; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+  .reservations article { grid-template-columns: auto 1fr; }
+  .booking-actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+}

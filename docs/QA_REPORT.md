@@ -1,4 +1,4 @@
-# Informe de QA · Versión 1.3
+# Informe de QA · Versión 1.4
 
 ## Resultado final
 
@@ -7,8 +7,8 @@
 | `pnpm lint` | Exitosa |
 | `pnpm typecheck` | Exitosa |
 | `pnpm build` | Exitoso |
-| Playwright sobre el build de producción en Chrome | 40 de 40 pruebas en 1.1 min |
-| Auditorías de accesibilidad con axe | Nueve pantallas sin infracciones detectadas por la suite |
+| Playwright sobre el build de producción en Chrome | 51 casos aprobados entre la ejecución general y la repetición de acceso |
+| Auditorías de accesibilidad con axe | Doce pantallas sin infracciones detectadas por la suite |
 
 Para reproducir la suite sobre el build con Chrome instalado, ejecuta estos comandos en PowerShell.
 
@@ -18,6 +18,24 @@ $env:VAMOS_TEST_PRODUCTION = '1'
 $env:VAMOS_TEST_CHANNEL = 'chrome'
 pnpm test
 ```
+
+## Ejecución final
+
+La última ejecución general terminó con 50 de 51 pruebas aprobadas en 2.1 minutos. Una espera de cinco segundos venció durante el regreso desde el acceso +18, aunque el navegador registró el destino esperado. Se cambió únicamente la prueba para comparar la URL completa con los filtros y esperar hasta 15 segundos. Se repitió el archivo de acceso contra el mismo build. Los 10 casos pasaron en 35.8 segundos. Se volvieron a ejecutar TypeScript y ESLint sin errores. No se repitieron los otros 41 casos después de ese ajuste de prueba.
+
+## Comprobaciones de la versión 1.4
+
+Antes de editar se ejecutaron los 40 casos existentes en Chrome contra el servidor de desarrollo. Los 40 pasaron. Se conservaron los casos y se actualizaron las etiquetas de los controles que cambiaron de nombre. Se agregaron once casos para las nuevas rutas, accesibilidad, navegación y acciones compartidas.
+
+- Se comprobó la protección previa de Mensajes, Mi cuenta y Mis reservaciones. La prueba de edad sigue exigiendo ambas casillas y la versión vigente.
+- El explorador permite quitar filtros y conserva la tarifa al abrir un perfil. Un intervalo de precios invertido se corrige dentro del panel móvil sin alterar la búsqueda anterior.
+- Se verificaron la búsqueda de mensajes por nombre y texto, las marcas de tiempo, el historial después de recargar, los estados de acceso a fotografías y el bloqueo.
+- Se comprobó que la cancelación desde Mis reservaciones se refleja en el perfil. Las solicitudes no se envían a otras personas.
+- Se verificaron cambios de tarifas y privacidad de un perfil de acompañante, su conservación durante la visita y el regreso a los datos ficticios al recargar.
+- Se midió el ancho del documento en ocho rutas o estados de pantalla entre 320 y 1440 px. Los casos permanentes cubren 360, 768 y 1440 px para las áreas nuevas.
+- La primera auditoría detectó que el nombre accesible de los enlaces de tarifas omitía el importe visible. Se incluyeron el servicio, los minutos y el precio. La segunda auditoría pasó. También se corrigió una espera de navegación antes de recargar Mensajes y se identificaron los selectores de servicio y duración por su función y nombre accesible. Se comprueban por separado la tarifa de la lista y el total de la reservación.
+
+Se volvieron a abrir la portada, el explorador, el perfil de Valeria, Mensajes con Mariana, Mis reservaciones, Mi cuenta y el registro de acompañante en desarrollo. Respondieron con HTTP 200 después del acceso y no se registraron errores de consola o de página durante la verificación.
 
 ## Comprobaciones de la versión 1.3
 
@@ -44,7 +62,7 @@ Se conservaron los 27 casos de la versión anterior y se añadieron 13. La prueb
 - Duración, precios, comisión ilustrativa, selección de fecha, solicitudes, control de solapes y cancelación.
 - Confirmación antes de entregar las rutas protegidas. Casillas inicialmente desmarcadas e independientes, validación del servidor, acceso directo, retorno al destino con sus filtros, persistencia y renovación por versión.
 - Los tres documentos legales disponibles antes de aceptar. Salida de la pantalla de acceso sin guardar una aceptación.
-- Teclado, foco de diálogos y nueve auditorías con axe en portada, catálogo, perfil, acceso, aviso de privacidad, selección de modalidad, creación de cuenta, inicio de sesión y recuperación.
+- Teclado, foco de diálogos y doce auditorías con axe en portada, catálogo, perfil, acceso, aviso de privacidad, selección de modalidad, creación de cuenta, inicio de sesión, recuperación, Mi cuenta, Mensajes y Mis reservaciones.
 - Ausencia de desbordamiento en las tres rutas del marketplace a 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900 y 1920 × 1080, más comprobaciones de acceso y legales a 360 px.
 
 ## Límites

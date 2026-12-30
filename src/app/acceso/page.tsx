@@ -33,12 +33,12 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
         ) : (
           <>
             <h1 id="access-title">Antes de comenzar</h1>
-            <p>¡Qué gusto tenerte aquí! ¿Vamos? es un espacio para compartir planes entre personas adultas.</p>
+            <p>Bienvenido a ¿Vamos? Aquí puedes explorar planes no sexuales entre adultos. Todos los perfiles son ilustrativos.</p>
             <AccessForm destination={destination} error={error} />
           </>
         )}
         <footer className="access-foot">
-          <span>Demostración local</span>
+          <span>Acceso anticipado</span>
           <Link href={legalHref("normas-de-comunidad", destination)}>Normas de comunidad</Link>
         </footer>
       </section>

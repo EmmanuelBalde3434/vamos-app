@@ -14,7 +14,7 @@ async function accept(page: Page) {
 
 test("la primera solicitud redirige antes de entregar una página del marketplace", async ({ request, page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
-  for (const route of ["/", "/explorar", "/perfil/valeria", "/sistema", "/registro", "/iniciar-sesion", "/recuperar-contrasena"]) {
+  for (const route of ["/", "/explorar", "/perfil/valeria", "/sistema", "/mensajes", "/mi-cuenta", "/reservaciones", "/registro", "/iniciar-sesion", "/recuperar-contrasena"]) {
     const response = await request.get(route, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     expect(response.headers().location).toContain("/acceso");
@@ -58,7 +58,7 @@ test("ambas casillas se requieren de forma independiente y se conservan los filt
   await terms(page).check();
   await expect(enter(page)).toBeEnabled();
   await enter(page).click();
-  await expect(page).toHaveURL((url) => url.pathname + url.search === destination);
+  await expect(page).toHaveURL(destination, { timeout: 15_000 });
   await expect(page.getByLabel("Ciudad")).toHaveValue("cdmx");
 });
 

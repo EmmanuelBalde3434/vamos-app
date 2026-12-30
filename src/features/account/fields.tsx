@@ -1,8 +1,9 @@
 "use client";
 
-import { Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle, LockKeyhole, Mail } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { exampleText } from "@/demo/account";
 import { marketDestination } from "@/domain/access";
 
 export function useDestination() {
@@ -32,7 +33,11 @@ export function Submit({ busy, children }: { busy: boolean; children: ReactNode 
 
 export function Email({ value, set }: { value: string; set: (value: string) => void }) {
   return <label className="account-field">Correo electrónico
-    <input autoComplete="off" type="email" value={value} onChange={(e) => set(e.target.value)} required maxLength={160} placeholder="nombre@vamos.test" />
+    <span className="credential">
+      <Mail size={18} aria-hidden="true" />
+      <input autoComplete="off" type="email" value={value} onChange={(e) => set(e.target.value)}
+        required maxLength={160} placeholder="cliente@vamos.test" spellCheck={false} />
+    </span>
   </label>;
 }
 
@@ -40,14 +45,16 @@ export function emailIssue(value: string) {
   return /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value.trim()) ? "" : "Escribe un correo electrónico válido.";
 }
 
-export function Password({ confirm = false, fresh = false }: { confirm?: boolean; fresh?: boolean }) {
+export function Password({ confirm = false, fresh = false, example = false }: { confirm?: boolean; fresh?: boolean; example?: boolean }) {
   const [show, setShow] = useState(false);
   const id = useId();
   const title = confirm ? "Confirmar contraseña" : fresh ? "Nueva contraseña" : "Contraseña";
   return <div className="account-field">
     <label htmlFor={id}>{title}</label>
-    <div className="demo-password">
-      <input required id={id} autoComplete="off" type={show ? "text" : "password"} data-demo-secret maxLength={128} />
+    <div className="credential demo-password">
+      <LockKeyhole size={18} aria-hidden="true" />
+      <input required id={id} autoComplete="off" type={show ? "text" : "password"} data-demo-secret
+        defaultValue={example ? exampleText : ""} placeholder={confirm ? "Repite la clave" : "Clave de ejemplo"} maxLength={128} />
       <button type="button" className="icon-button" aria-label={(show ? "Ocultar " : "Mostrar ") + title.toLowerCase()}
         aria-controls={id} onClick={() => setShow(!show)}>
         {show ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
@@ -63,7 +70,7 @@ export function secrets(form: HTMLFormElement) {
 
 export function passwordIssue(form: HTMLFormElement) {
   const [first, second] = secrets(form);
-  if (first.value.trim().length < 8) return "Usa al menos 8 caracteres para la contraseña de prueba.";
+  if (first.value.trim().length < 8) return "Usa al menos 8 caracteres para la contraseña.";
   if (first.value !== second.value) return "Las contraseñas no coinciden. Revisa la confirmación.";
   first.value = second.value = "";
   return "";
